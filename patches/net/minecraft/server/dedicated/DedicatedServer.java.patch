@@ -8,7 +8,7 @@
  
      public DedicatedServer(
          Thread p_214789_,
-@@ -175,6 +_,7 @@
+@@ -171,6 +_,7 @@
                  throw new IllegalStateException("Invalid management server secret, must be 40 alphanumeric characters");
              }
  
