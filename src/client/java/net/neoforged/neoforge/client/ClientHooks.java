@@ -121,7 +121,6 @@ import net.minecraft.network.chat.PlayerChatMessage;
 import net.minecraft.resources.Identifier;
 import net.minecraft.server.packs.metadata.MetadataSectionType;
 import net.minecraft.server.packs.resources.ReloadableResourceManager;
-import net.minecraft.sounds.Music;
 import net.minecraft.util.ARGB;
 import net.minecraft.util.profiling.ProfilerFiller;
 import net.minecraft.world.InteractionHand;
@@ -181,7 +180,6 @@ import net.neoforged.neoforge.client.event.RenderHandEvent;
 import net.neoforged.neoforge.client.event.RenderTooltipEvent;
 import net.neoforged.neoforge.client.event.ScreenEvent;
 import net.neoforged.neoforge.client.event.ScreenshotEvent;
-import net.neoforged.neoforge.client.event.SelectMusicEvent;
 import net.neoforged.neoforge.client.event.TextureAtlasStitchedEvent;
 import net.neoforged.neoforge.client.event.ToastAddEvent;
 import net.neoforged.neoforge.client.event.ViewportEvent;
@@ -357,13 +355,6 @@ public class ClientHooks {
         PlaySoundEvent e = new PlaySoundEvent(manager, sound);
         NeoForge.EVENT_BUS.post(e);
         return e.getSound();
-    }
-
-    @Nullable
-    public static Music selectMusic(Music situational, @Nullable SoundInstance playing) {
-        SelectMusicEvent e = new SelectMusicEvent(situational, playing);
-        NeoForge.EVENT_BUS.post(e);
-        return e.getMusic();
     }
 
     public static void extractScreen(Screen screen, Stack<Screen> backgroundLayers, GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY, float partialTick) {
