@@ -9,6 +9,7 @@ import com.mojang.logging.LogUtils;
 import java.net.URI;
 import java.net.URISyntaxException;
 import java.util.Objects;
+import net.minecraft.locale.Language;
 import net.minecraft.network.chat.ClickEvent;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
@@ -69,7 +70,10 @@ public class DefaultModDisplayInfo implements ModDisplayInfo {
     /// where `[modid]` is the [mod ID][#id()], with a fallback to the `description` key of the mod info.
     @Override
     public Component description() {
-        return Component.translatableWithFallback("neoforge.screen.mods.info.description." + id(), container.getModInfo().getDescription());
+        String newKey = "neoforge.screen.mods.info.description." + id();
+        if (Language.getInstance().has(newKey)) return Component.translatable(newKey);
+
+        return Component.translatableWithFallback("fml.menu.mods.info.description." + id(), container.getModInfo().getDescription());
     }
 
     /// {@inheritDoc} This uses the `license` key of the mod file info.
