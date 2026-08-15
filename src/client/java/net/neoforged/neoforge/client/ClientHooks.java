@@ -59,6 +59,7 @@ import net.minecraft.client.gui.Hud;
 import net.minecraft.client.gui.components.LerpingBossEvent;
 import net.minecraft.client.gui.components.debug.DebugEntryCategory;
 import net.minecraft.client.gui.components.debug.DebugScreenEntries;
+import net.minecraft.client.gui.components.events.GuiEventListener;
 import net.minecraft.client.gui.components.toasts.Toast;
 import net.minecraft.client.gui.screens.MenuScreens;
 import net.minecraft.client.gui.screens.Screen;
@@ -71,6 +72,7 @@ import net.minecraft.client.input.CharacterEvent;
 import net.minecraft.client.input.KeyEvent;
 import net.minecraft.client.input.MouseButtonEvent;
 import net.minecraft.client.input.MouseButtonInfo;
+import net.minecraft.client.input.PreeditEvent;
 import net.minecraft.client.model.HumanoidModel;
 import net.minecraft.client.model.Model;
 import net.minecraft.client.model.geom.EntityModelSet;
@@ -545,6 +547,16 @@ public class ClientHooks {
 
     public static void onScreenCharTypedPost(Screen guiScreen, CharacterEvent charEvent) {
         Event event = new ScreenEvent.CharacterTyped.Post(guiScreen, charEvent);
+        NeoForge.EVENT_BUS.post(event);
+    }
+
+    public static boolean onPreeditPre(GuiEventListener inputTarget, @Nullable PreeditEvent preeditEvent) {
+        var event = new InputEvent.Preedit.Pre(inputTarget, preeditEvent);
+        return NeoForge.EVENT_BUS.post(event).isCanceled();
+    }
+
+    public static void onPreeditPost(GuiEventListener inputTarget, @Nullable PreeditEvent preeditEvent) {
+        Event event = new InputEvent.Preedit.Post(inputTarget, preeditEvent);
         NeoForge.EVENT_BUS.post(event);
     }
 

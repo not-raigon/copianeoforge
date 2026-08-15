@@ -45,3 +45,14 @@
                  } catch (Throwable t) {
                      CrashReport report = CrashReport.forThrowable(t, "charTyped event handler");
                      screen.fillCrashDetails(report);
+@@ -598,7 +_,9 @@
+ 
+     public static void submitPreeditEvent(GuiEventListener element, @Nullable PreeditEvent event) {
+         try {
+-            element.preeditUpdated(event);
++            if (net.neoforged.neoforge.client.ClientHooks.onPreeditPre(element, event)) return;
++            if (element.preeditUpdated(event)) return;
++            net.neoforged.neoforge.client.ClientHooks.onPreeditPost(element, event);
+         } catch (Throwable t) {
+             CrashReport report = CrashReport.forThrowable(t, "IME pre-edit event handler");
+             if (element instanceof Screen screen) {
